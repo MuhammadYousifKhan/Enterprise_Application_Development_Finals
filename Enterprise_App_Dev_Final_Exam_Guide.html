@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise App Dev – Final Exam Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #14171f;
+    --card: #1a1e28;
+    --border: #252a38;
+    --accent: #f5a623;
+    --accent2: #4fc3f7;
+    --accent3: #69f0ae;
+    --text: #e8eaf0;
+    --muted: #7b8299;
+    --code-bg: #0a0c10;
+    --red: #ff6b6b;
+    --purple: #b39ddb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #1a1028 50%, #0d1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,166,35,0.08) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.3);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 8px;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 40px auto;
+    max-width: 900px;
+    margin-left: auto; margin-right: auto;
+  }
+  .toc-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: all 0.2s;
+  }
+  .toc-item:hover { border-color: var(--accent); color: var(--accent); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 22px;
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    padding: 0 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    color: var(--text);
+  }
+  .section-title span { color: var(--accent); }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin: 32px 0 12px;
+  }
+  h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent3);
+    margin: 24px 0 8px;
+  }
+  p { margin-bottom: 12px; color: #c8ccd8; }
+  strong { color: var(--text); font-weight: 600; }
+  em { color: var(--purple); font-style: italic; }
+
+  ul, ol { padding-left: 24px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; color: #c8ccd8; }
+
+  /* CODE */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #abb2bf;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: rgba(255,255,255,0.06);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--accent2);
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  /* CALLOUTS */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-left: 4px solid;
+    font-size: 14.5px;
+  }
+  .callout.info {
+    background: rgba(79,195,247,0.07);
+    border-color: var(--accent2);
+    color: #b3dff5;
+  }
+  .callout.tip {
+    background: rgba(105,240,174,0.07);
+    border-color: var(--accent3);
+    color: #a5f0cc;
+  }
+  .callout.warn {
+    background: rgba(245,166,35,0.07);
+    border-color: var(--accent);
+    color: #f5d08a;
+  }
+  .callout.example {
+    background: rgba(179,157,219,0.07);
+    border-color: var(--purple);
+    color: #d1c4e9;
+  }
+  .callout strong { color: inherit; }
+
+  /* COMPARISON TABLE */
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  th {
+    background: var(--surface);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #c8ccd8;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 50px 24px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* SYNTAX COLORS */
+  .kw { color: #c678dd; }
+  .str { color: #98c379; }
+  .fn { color: #61afef; }
+  .cmt { color: #5c6370; font-style: italic; }
+  .num { color: #d19a66; }
+  .prop { color: #e06c75; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">BBSIMS · Sukkur IBA University · Dadu Campus</div>
+  <h1>Enterprise Application Development<br><span>Final Exam Study Guide</span></h1>
+  <p>Teacher: Syed Fahad Ali Shah &nbsp;|&nbsp; Batch 2023 &nbsp;|&nbsp; Complete Conceptual Coverage</p>
+</div>
+
+<!-- TOC -->
+<div class="toc container">
+  <div class="toc-title">📚 Topics at a Glance</div>
+  <div class="toc-grid">
+    <a href="#redux" class="toc-item"><span class="toc-num">01</span> State Management (Redux)</a>
+    <a href="#nodejs" class="toc-item"><span class="toc-num">02</span> Node.js Fundamentals</a>
+    <a href="#express" class="toc-item"><span class="toc-num">03</span> Express.js</a>
+    <a href="#views" class="toc-item"><span class="toc-num">04</span> Views & Template Engines (EJS)</a>
+    <a href="#mongodb" class="toc-item"><span class="toc-num">05</span> MongoDB</a>
+    <a href="#forms" class="toc-item"><span class="toc-num">06</span> Form Handling</a>
+    <a href="#rest" class="toc-item"><span class="toc-num">07</span> REST APIs & Security</a>
+    <a href="#modules" class="toc-item"><span class="toc-num">08</span> Node Modules & Extras</a>
+  </div>
+</div>
+
+<!-- ===== SECTION 1: REDUX ===== -->
+<section class="section" id="redux">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title"><span>State Management</span> with Redux</h2>
+  </div>
+
+  <h3>What is State?</h3>
+  <p>In any application, <strong>state</strong> is the current data/information the app holds at any moment. For example: is the user logged in? What items are in the shopping cart? What is the current count? State changes over time as users interact with the app.</p>
+  <p>In React, each component can have its own local state (<code>useState</code>), but when the application grows large, managing state across many components becomes very difficult. This is where <strong>Redux</strong> comes in.</p>
+
+  <h3>What is Redux?</h3>
+  <p>Redux is a <strong>predictable state container</strong> for JavaScript applications. It stores the entire application's state in a single centralized object called the <strong>Store</strong>. Any component in the app can read from this store and dispatch actions to update it.</p>
+
+  <div class="callout example">
+    <strong>Real-world analogy:</strong> Think of Redux like a bank. Your money (state) is kept in one place (the bank / store). To deposit or withdraw (change state), you fill out a form (action) and submit it to the teller (reducer). The teller processes the request and updates your account (new state). You cannot walk into the vault and change the numbers yourself.
+  </div>
+
+  <h3>Core Concepts & Data Flow</h3>
+  <p>The Redux data flow is <strong>unidirectional (one-way)</strong>:</p>
+  <ol>
+    <li><strong>UI</strong> → user does something (clicks a button)</li>
+    <li><strong>Action</strong> → a plain JS object is dispatched describing what happened</li>
+    <li><strong>Reducer</strong> → a pure function receives the current state + action and returns new state</li>
+    <li><strong>Store</strong> → holds the new state and notifies the UI</li>
+    <li><strong>UI re-renders</strong> automatically with new data</li>
+  </ol>
+
+  <h4>The Store</h4>
+  <p>The <strong>store</strong> is the single source of truth. It holds the entire state tree of your application. There is only ONE store in a Redux application.</p>
+<pre><span class="kw">const</span> { configureStore } = require(<span class="str">'@reduxjs/toolkit'</span>);
+
+<span class="kw">const</span> store = configureStore({
+  reducer: counterReducer   <span class="cmt">// tells the store which reducer to use</span>
+});
+
+console.log(store.getState()); <span class="cmt">// read current state</span>
+store.dispatch({ type: <span class="str">'increment'</span> }); <span class="cmt">// change state</span>
+store.subscribe(() => console.log(store.getState())); <span class="cmt">// listen for changes</span></pre>
+
+  <h4>Actions</h4>
+  <p>An <strong>action</strong> is a plain JavaScript object that describes <em>what happened</em>. It must have a <code>type</code> property (a string that names the action). It can optionally carry a <code>payload</code> (extra data).</p>
+<pre><span class="cmt">// Simple action</span>
+{ type: <span class="str">'INCREMENT'</span> }
+
+<span class="cmt">// Action with payload</span>
+{ type: <span class="str">'ADD_TO_CART'</span>, payload: { id: 1, name: <span class="str">'Laptop'</span>, price: 50000 } }
+
+<span class="cmt">// Dispatching an action</span>
+store.dispatch({ type: <span class="str">'INCREMENT'</span> });</pre>
+
+  <h4>Reducers</h4>
+  <p>A <strong>reducer</strong> is a <em>pure function</em> that takes the current state and an action, then returns a <em>new state</em>. It should never modify the original state directly.</p>
+<pre><span class="kw">function</span> <span class="fn">counterReducer</span>(state = { value: 0 }, action) {
+  <span class="kw">switch</span> (action.type) {
+    <span class="kw">case</span> <span class="str">'increment'</span>:
+      <span class="kw">return</span> { value: state.value + <span class="num">1</span> };  <span class="cmt">// new object, not mutating</span>
+    <span class="kw">case</span> <span class="str">'decrement'</span>:
+      <span class="kw">return</span> { value: state.value - <span class="num">1</span> };
+    <span class="kw">case</span> <span class="str">'incrementByAmount'</span>:
+      <span class="kw">return</span> { value: state.value + action.payload };
+    <span class="kw">default</span>:
+      <span class="kw">return</span> state;  <span class="cmt">// return unchanged state for unknown actions</span>
+  }
+}</pre>
+
+  <h3>Immutable State</h3>
+  <p><strong>Immutability</strong> means you never directly change (mutate) the existing state. Instead, you always return a <em>brand new copy</em> of the state with the modifications applied.</p>
+
+  <div class="callout warn">
+    <strong>Wrong (mutating state directly):</strong><br>
+    <code>state.value = state.value + 1;</code> — This is BAD in Redux.<br><br>
+    <strong>Correct (returning new state):</strong><br>
+    <code>return { ...state, value: state.value + 1 };</code> — This is GOOD.
+  </div>
+
+  <p><strong>Why immutability?</strong></p>
+  <ul>
+    <li>Makes state changes trackable and predictable.</li>
+    <li>Allows Redux DevTools to replay actions and time-travel debug.</li>
+    <li>Prevents bugs where one part of the app secretly changes data used elsewhere.</li>
+  </ul>
+
+  <h3>Pure vs Impure Functions</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Aspect</th><th>Pure Function</th><th>Impure Function</th></tr>
+      <tr><td>Same input → same output?</td><td>✅ Always</td><td>❌ Not always</td></tr>
+      <tr><td>Side effects?</td><td>❌ None</td><td>✅ May have (API calls, random, etc.)</td></tr>
+      <tr><td>Modifies external data?</td><td>❌ No</td><td>✅ Yes</td></tr>
+      <tr><td>Predictable?</td><td>✅ Yes</td><td>❌ No</td></tr>
+      <tr><td>Used in Redux?</td><td>✅ Reducers must be pure</td><td>❌ Not allowed in reducers</td></tr>
+    </table>
+  </div>
+<pre><span class="cmt">// PURE function</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) {
+  <span class="kw">return</span> a + b; <span class="cmt">// always same result for same a, b</span>
+}
+
+<span class="cmt">// IMPURE function — depends on external variable</span>
+<span class="kw">let</span> count = <span class="num">0</span>;
+<span class="kw">function</span> <span class="fn">increase</span>() {
+  count++;  <span class="cmt">// modifies external state — unpredictable, side effect</span>
+  <span class="kw">return</span> count;
+}</pre>
+
+  <div class="callout tip">
+    <strong>Exam Tip:</strong> Redux reducers MUST be pure functions because Redux relies on them being predictable. Reducers should never call APIs, read files, or use <code>Math.random()</code>.
+  </div>
+
+  <h3>Modern Redux with Redux Toolkit (RTK)</h3>
+  <p>Redux Toolkit is the modern, recommended way to write Redux. It reduces boilerplate code significantly.</p>
+<pre><span class="kw">import</span> { createSlice, configureStore } <span class="kw">from</span> <span class="str">'@reduxjs/toolkit'</span>;
+
+<span class="cmt">// createSlice auto-generates actions and reducers</span>
+<span class="kw">const</span> counterSlice = createSlice({
+  name: <span class="str">'counter'</span>,
+  initialState: { value: <span class="num">0</span> },
+  reducers: {
+    increment: (state) => { state.value += <span class="num">1</span>; },  <span class="cmt">// RTK handles immutability internally</span>
+    decrement: (state) => { state.value -= <span class="num">1</span>; },
+    incrementByAmount: (state, action) => { state.value += action.payload; }
+  }
+});
+
+<span class="kw">export const</span> { increment, decrement, incrementByAmount } = counterSlice.actions;
+<span class="kw">export const</span> store = configureStore({ reducer: counterSlice.reducer });</pre>
+</section>
+
+<hr class="divider">
+
+<!-- ===== SECTION 2: NODE.JS ===== -->
+<section class="section" id="nodejs">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Node.js <span>Fundamentals</span></h2>
+  </div>
+
+  <h3>What is Node.js?</h3>
+  <p>Node.js is a <strong>JavaScript runtime environment</strong> built on Chrome's V8 engine. Before Node.js, JavaScript could only run inside a web browser. Node.js allows JavaScript to run on the <em>server side</em> (on your computer/server) — outside the browser.</p>
+  <p><strong>Key characteristics:</strong></p>
+  <ul>
+    <li><strong>Non-blocking / Asynchronous:</strong> Node.js doesn't wait for one task to finish before starting another.</li>
+    <li><strong>Single-threaded:</strong> Uses one thread but handles many connections through an event loop.</li>
+    <li><strong>Fast:</strong> Built on V8, the same engine Google Chrome uses.</li>
+    <li><strong>Uses NPM:</strong> Node Package Manager — access to thousands of open-source libraries.</li>
+  </ul>
+
+  <h3>Hello World Server</h3>
+  <p>The built-in <code>http</code> module allows you to create a basic web server without any external libraries.</p>
+<pre><span class="kw">const</span> http = require(<span class="str">'http'</span>);  <span class="cmt">// import built-in http module</span>
+
+<span class="kw">const</span> PORT = <span class="num">3000</span>;
+
+<span class="kw">const</span> server = http.createServer((req, res) => {
+  res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'text/plain'</span> });
+  res.end(<span class="str">'Hello, World!'</span>);
+});
+
+server.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});</pre>
+
+  <div class="callout info">
+    <strong>What is a port?</strong> A port is like a door number on your computer. When your server runs on port 3000, any browser visiting <code>http://localhost:3000</code> connects through that specific "door." Common ports: <strong>3000</strong> (Node default), <strong>5000</strong>, <strong>8000</strong>, <strong>8080</strong> (web servers), <strong>80</strong> (HTTP), <strong>443</strong> (HTTPS).
+  </div>
+
+  <h3>Event-Driven Programming</h3>
+  <p>Node.js is built around an <strong>event-driven architecture</strong>. Instead of doing things in sequence (step 1 → wait → step 2 → wait), Node.js <em>registers callbacks</em> for events and moves on. When the event occurs, the callback fires.</p>
+
+  <p>The heart of this is the <strong>Event Loop</strong>. The event loop constantly checks: "Is there something to do?" If yes, it processes it. This allows Node.js to handle thousands of connections without blocking.</p>
+
+<pre><span class="kw">const</span> EventEmitter = require(<span class="str">'events'</span>);
+<span class="kw">const</span> emitter = <span class="kw">new</span> EventEmitter();
+
+<span class="cmt">// Register a listener (callback) for the 'greet' event</span>
+emitter.on(<span class="str">'greet'</span>, (name) => {
+  console.log(`Hello, ${name}!`);
+});
+
+<span class="cmt">// Emit (trigger) the event</span>
+emitter.emit(<span class="str">'greet'</span>, <span class="str">'Yousif'</span>);  <span class="cmt">// Output: Hello, Yousif!</span>
+
+<span class="cmt">// Real example: setTimeout is event-driven</span>
+console.log(<span class="str">'Start'</span>);
+setTimeout(() => {
+  console.log(<span class="str">'This runs after 2 seconds'</span>);  <span class="cmt">// event fires after delay</span>
+}, <span class="num">2000</span>);
+console.log(<span class="str">'End'</span>);  <span class="cmt">// This runs BEFORE the timeout fires</span></pre>
+
+  <div class="callout example">
+    <strong>Analogy:</strong> Imagine ordering food at a restaurant. Instead of the waiter standing at the kitchen staring until your food is ready (blocking), they go take other orders and come back when your food is ready (event-driven / non-blocking).
+  </div>
+
+  <h3>File System (Read / Write)</h3>
+  <p>Node.js has a built-in <code>fs</code> (File System) module to read and write files. It works in two modes: <strong>synchronous</strong> (blocking — waits) and <strong>asynchronous</strong> (non-blocking — uses callback).</p>
+
+<pre><span class="kw">const</span> fs = require(<span class="str">'fs'</span>);
+
+<span class="cmt">// ---- WRITE a file ----</span>
+fs.writeFile(<span class="str">'hello.txt'</span>, <span class="str">'Hello World!'</span>, (err) => {
+  <span class="kw">if</span> (err) <span class="kw">throw</span> err;
+  console.log(<span class="str">'File written successfully!'</span>);
+});
+
+<span class="cmt">// ---- READ a file ----</span>
+fs.readFile(<span class="str">'hello.txt'</span>, <span class="str">'utf8'</span>, (err, data) => {
+  <span class="kw">if</span> (err) <span class="kw">throw</span> err;
+  console.log(data);  <span class="cmt">// Hello World!</span>
+});
+
+<span class="cmt">// ---- APPEND to a file ----</span>
+fs.appendFile(<span class="str">'hello.txt'</span>, <span class="str">'\nNew line added!'</span>, (err) => {
+  <span class="kw">if</span> (err) <span class="kw">throw</span> err;
+  console.log(<span class="str">'Content appended!'</span>);
+});
+
+<span class="cmt">// ---- SYNCHRONOUS version (blocking) ----</span>
+<span class="kw">const</span> data = fs.readFileSync(<span class="str">'hello.txt'</span>, <span class="str">'utf8'</span>);
+console.log(data);</pre>
+
+  <h3>Routing Basics in Node.js (without Express)</h3>
+  <p>Routing means responding differently based on what URL the user visits. Without Express, you check <code>req.url</code> and <code>req.method</code> manually.</p>
+
+<pre><span class="kw">const</span> http = require(<span class="str">'http'</span>);
+
+<span class="kw">const</span> server = http.createServer((req, res) => {
+  res.writeHead(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'text/html'</span> });
+
+  <span class="kw">if</span> (req.url === <span class="str">'/'</span>) {
+    res.end(<span class="str">'&lt;h1&gt;Home Page&lt;/h1&gt;'</span>);
+  } <span class="kw">else if</span> (req.url === <span class="str">'/about'</span>) {
+    res.end(<span class="str">'&lt;h1&gt;About Page&lt;/h1&gt;'</span>);
+  } <span class="kw">else</span> {
+    res.writeHead(<span class="num">404</span>);
+    res.end(<span class="str">'&lt;h1&gt;404 - Page Not Found&lt;/h1&gt;'</span>);
+  }
+});
+
+server.listen(<span class="num">3000</span>);</pre>
+
+  <h3>Project Structure (Best Practice)</h3>
+<pre>my-app/
+│
+├── node_modules/         <span class="cmt"># All installed packages (auto-generated)</span>
+├── public/               <span class="cmt"># Static files (HTML, CSS, images)</span>
+├── src/
+│   ├── routes/           <span class="cmt"># Route definitions (URLs → handlers)</span>
+│   ├── controllers/      <span class="cmt"># Business logic for each route</span>
+│   ├── models/           <span class="cmt"># Database schemas/models</span>
+│   └── middleware/       <span class="cmt"># Custom middleware functions</span>
+├── views/                <span class="cmt"># EJS/template files</span>
+├── app.js                <span class="cmt"># Main entry point</span>
+├── package.json          <span class="cmt"># Project config & dependencies</span>
+└── .gitignore            <span class="cmt"># Files to exclude from git</span></pre>
+
+  <h3>Nodemon</h3>
+  <p>Normally, when you change a Node.js file, you must stop and restart the server manually. <strong>Nodemon</strong> watches your files and automatically restarts the server when it detects changes — a huge time-saver during development.</p>
+<pre>npm install -g nodemon   <span class="cmt"># install globally</span>
+nodemon app.js           <span class="cmt"># runs your server with auto-restart</span></pre>
+</section>
+
+<hr class="divider">
+
+<!-- ===== SECTION 3: EXPRESS.JS ===== -->
+<section class="section" id="express">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Express<span>.js</span></h2>
+  </div>
+
+  <h3>What is Express.js?</h3>
+  <p>Express.js is a <strong>minimal, fast, and flexible web framework</strong> built on top of Node.js. It simplifies the process of creating servers and handling HTTP requests. Think of Node.js as the engine and Express.js as the car body that makes it comfortable and easy to use.</p>
+
+<pre>npm install express</pre>
+
+  <h3>Routing in Express</h3>
+  <p>Express provides clean, readable methods for each HTTP verb. Each route is: <code>app.METHOD(PATH, HANDLER)</code>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>HTTP Method</th><th>Express Method</th><th>Purpose</th><th>Example URL</th></tr>
+      <tr><td>GET</td><td><code>app.get()</code></td><td>Fetch / read data</td><td>GET /students</td></tr>
+      <tr><td>POST</td><td><code>app.post()</code></td><td>Create / send data</td><td>POST /students</td></tr>
+      <tr><td>PUT</td><td><code>app.put()</code></td><td>Update existing data</td><td>PUT /students/1</td></tr>
+      <tr><td>DELETE</td><td><code>app.delete()</code></td><td>Delete data</td><td>DELETE /students/1</td></tr>
+    </table>
+  </div>
+
+<pre><span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app = express();
+
+app.use(express.json()); <span class="cmt">// middleware to parse JSON body</span>
+
+<span class="cmt">// GET - fetch all students</span>
+app.get(<span class="str">'/students'</span>, (req, res) => {
+  res.json([{ name: <span class="str">'Ali'</span> }, { name: <span class="str">'Sara'</span> }]);
+});
+
+<span class="cmt">// POST - create a new student</span>
+app.post(<span class="str">'/students'</span>, (req, res) => {
+  <span class="kw">const</span> student = req.body; <span class="cmt">// data from request</span>
+  res.status(<span class="num">201</span>).json({ message: <span class="str">'Student created'</span>, student });
+});
+
+<span class="cmt">// Route with URL parameter</span>
+app.get(<span class="str">'/students/:id'</span>, (req, res) => {
+  <span class="kw">const</span> id = req.params.id;
+  res.send(`Student with ID: ${id}`);
+});
+
+app.listen(<span class="num">3000</span>, () => console.log(<span class="str">'Server running!'</span>));</pre>
+
+  <h3>Request & Response Objects</h3>
+  <p>When Express receives a request, it creates two objects and passes them to your handler: <code>req</code> (request) and <code>res</code> (response).</p>
+
+  <h4>Request Object (req)</h4>
+<pre><span class="cmt">// req.params  → URL parameters   /students/:id → req.params.id</span>
+<span class="cmt">// req.query   → Query string     /search?name=Ali → req.query.name</span>
+<span class="cmt">// req.body    → Request body     (POST/PUT data)</span>
+<span class="cmt">// req.headers → HTTP headers</span>
+<span class="cmt">// req.method  → HTTP method (GET, POST, etc.)</span>
+<span class="cmt">// req.url     → Requested URL path</span>
+
+app.get(<span class="str">'/search'</span>, (req, res) => {
+  <span class="kw">const</span> name = req.query.name;   <span class="cmt">// /search?name=Ali</span>
+  res.send(`Searching for: ${name}`);
+});</pre>
+
+  <h4>Response Object (res)</h4>
+<pre><span class="cmt">// res.send()       → Send text or HTML</span>
+<span class="cmt">// res.json()       → Send JSON data</span>
+<span class="cmt">// res.status()     → Set HTTP status code</span>
+<span class="cmt">// res.render()     → Render a view/template</span>
+<span class="cmt">// res.redirect()   → Redirect to another URL</span>
+<span class="cmt">// res.sendFile()   → Send a file</span>
+
+res.status(<span class="num">404</span>).json({ error: <span class="str">'Not found'</span> });
+res.redirect(<span class="str">'/home'</span>);
+res.render(<span class="str">'index'</span>, { title: <span class="str">'My App'</span> });</pre>
+
+  <h3>Middleware</h3>
+  <p>Middleware are functions that sit <strong>between the request and the response</strong>. When a request comes in, it passes through one or more middleware functions before reaching the final route handler. Each middleware has access to <code>req</code>, <code>res</code>, and <code>next</code>.</p>
+
+  <div class="callout example">
+    <strong>Airport Analogy:</strong> You cannot board a plane directly. You go through check-in → security → passport control → boarding. Each checkpoint is like a middleware: it can pass you through (<code>next()</code>), stop you (send an error response), or modify your details (add data to req).
+  </div>
+
+  <h4>1. Built-in Middleware</h4>
+<pre><span class="cmt">// Parse JSON body (for API requests)</span>
+app.use(express.json());
+
+<span class="cmt">// Parse URL-encoded body (from HTML forms)</span>
+app.use(express.urlencoded({ extended: <span class="kw">true</span> }));
+
+<span class="cmt">// Serve static files from 'public' folder</span>
+app.use(express.static(<span class="str">'public'</span>));</pre>
+
+  <h4>2. Custom Middleware</h4>
+<pre><span class="cmt">// A custom logging middleware</span>
+<span class="kw">const</span> <span class="fn">logger</span> = (req, res, next) => {
+  console.log(`${req.method} ${req.url} - ${<span class="kw">new</span> Date().toISOString()}`);
+  next(); <span class="cmt">// IMPORTANT: call next() to pass control to the next middleware</span>
+};
+
+app.use(logger); <span class="cmt">// applies to ALL routes</span>
+
+<span class="cmt">// Authentication middleware</span>
+<span class="kw">const</span> <span class="fn">auth</span> = (req, res, next) => {
+  <span class="kw">const</span> token = req.headers[<span class="str">'authorization'</span>];
+  <span class="kw">if</span> (!token) {
+    <span class="kw">return</span> res.status(<span class="num">401</span>).json({ error: <span class="str">'Unauthorized'</span> });
+  }
+  next();
+};
+
+app.get(<span class="str">'/dashboard'</span>, auth, (req, res) => {  <span class="cmt">// applies only to this route</span>
+  res.send(<span class="str">'Welcome to dashboard'</span>);
+});</pre>
+
+  <h4>3. Third-Party Middleware</h4>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Package</th><th>Purpose</th><th>Usage</th></tr>
+      <tr><td>morgan</td><td>HTTP request logger</td><td><code>app.use(morgan('dev'))</code></td></tr>
+      <tr><td>cors</td><td>Allow cross-origin requests</td><td><code>app.use(cors())</code></td></tr>
+      <tr><td>helmet</td><td>Security HTTP headers</td><td><code>app.use(helmet())</code></td></tr>
+      <tr><td>multer</td><td>File upload handling</td><td>Used as route middleware</td></tr>
+      <tr><td>body-parser</td><td>Parse request body (now built-in)</td><td><code>app.use(bodyParser.json())</code></td></tr>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== SECTION 4: VIEWS & EJS ===== -->
+<section class="section" id="views">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Views & Template Engines <span>(EJS)</span></h2>
+  </div>
+
+  <h3>What is a Template Engine?</h3>
+  <p>A template engine lets you create <strong>dynamic HTML pages</strong> on the server. Instead of writing fixed HTML, you embed placeholders that get replaced with real data before the page is sent to the browser. This is called <strong>Server-Side Rendering (SSR)</strong>.</p>
+
+  <h3>EJS (Embedded JavaScript)</h3>
+  <p>EJS is one of the most popular template engines for Node.js/Express. It allows you to embed JavaScript code directly inside HTML using special tags.</p>
+
+<pre>npm install ejs</pre>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>EJS Tag</th><th>Purpose</th><th>Example</th></tr>
+      <tr><td><code>&lt;%= %&gt;</code></td><td>Output a value (escaped)</td><td><code>&lt;%= user.name %&gt;</code></td></tr>
+      <tr><td><code>&lt;%- %&gt;</code></td><td>Output raw HTML (unescaped)</td><td><code>&lt;%- htmlContent %&gt;</code></td></tr>
+      <tr><td><code>&lt;% %&gt;</code></td><td>Execute JavaScript (no output)</td><td><code>&lt;% if (loggedIn) { %&gt;</code></td></tr>
+      <tr><td><code>&lt;%# %&gt;</code></td><td>Comment (not rendered)</td><td><code>&lt;%# This is a comment %&gt;</code></td></tr>
+      <tr><td><code>&lt;%- include() %&gt;</code></td><td>Include another EJS file</td><td><code>&lt;%- include('header') %&gt;</code></td></tr>
+    </table>
+  </div>
+
+  <h4>Setup EJS in Express</h4>
+<pre><span class="cmt">// app.js</span>
+<span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app = express();
+
+app.set(<span class="str">'view engine'</span>, <span class="str">'ejs'</span>);   <span class="cmt">// tell Express to use EJS</span>
+app.set(<span class="str">'views'</span>, <span class="str">'./views'</span>);    <span class="cmt">// folder where views are stored</span>
+
+app.get(<span class="str">'/'</span>, (req, res) => {
+  <span class="kw">const</span> students = [
+    { name: <span class="str">'Ali'</span>, grade: <span class="str">'A'</span> },
+    { name: <span class="str">'Sara'</span>, grade: <span class="str">'B'</span> },
+  ];
+  res.render(<span class="str">'index'</span>, { title: <span class="str">'Students'</span>, students }); <span class="cmt">// send data to view</span>
+});</pre>
+
+  <h4>EJS Template (views/index.ejs)</h4>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;<span class="prop">&lt;%= title %&gt;</span>&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;<span class="prop">&lt;%= title %&gt;</span>&lt;/h1&gt;
+  &lt;ul&gt;
+    <span class="prop">&lt;% students.forEach(student =&gt; { %&gt;</span>
+      &lt;li&gt;<span class="prop">&lt;%= student.name %&gt;</span> — Grade: <span class="prop">&lt;%= student.grade %&gt;</span>&lt;/li&gt;
+    <span class="prop">&lt;% }) %&gt;</span>
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+  <h3>Static vs Dynamic Content</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td>Static Content</td><td>Fixed files served as-is — CSS, JS, images, plain HTML</td><td><code>app.use(express.static('public'))</code></td></tr>
+      <tr><td>Dynamic Content</td><td>Content generated on the server based on data, user, time, etc.</td><td>EJS rendering with database data</td></tr>
+    </table>
+  </div>
+
+<pre><span class="cmt">// Serving static files — any file in /public is accessible</span>
+app.use(express.static(<span class="str">'public'</span>));
+<span class="cmt">// browser can now access: http://localhost:3000/style.css</span>
+<span class="cmt">//                         http://localhost:3000/logo.png</span></pre>
+
+  <h3>Layouts and Partials</h3>
+  <p>A <strong>layout</strong> is a shared HTML structure (header, footer, nav) that wraps all pages. Instead of repeating the same HTML in every EJS file, you create it once and include it everywhere.</p>
+
+<pre><span class="cmt">// views/partials/header.ejs</span>
+&lt;header&gt;
+  &lt;h1&gt;My Website&lt;/h1&gt;
+  &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt; | &lt;a href="/about"&gt;About&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+
+<span class="cmt">// views/index.ejs — including the partial</span>
+<span class="prop">&lt;%- include('partials/header') %&gt;</span>
+&lt;main&gt;
+  &lt;h2&gt;<span class="prop">&lt;%= title %&gt;</span>&lt;/h2&gt;
+&lt;/main&gt;</pre>
+</section>
+
+<hr class="divider">
+
+<!-- ===== SECTION 5: MONGODB ===== -->
+<section class="section" id="mongodb">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">MongoDB</h2>
+  </div>
+
+  <h3>What is MongoDB?</h3>
+  <p>MongoDB is a <strong>NoSQL database</strong> that stores data as <strong>JSON-like documents</strong> (technically BSON — Binary JSON). Unlike SQL databases (MySQL, PostgreSQL) which use tables with fixed rows and columns, MongoDB uses a flexible, schema-less structure where each document can have different fields.</p>
+
+  <div class="callout info">
+    <strong>SQL vs MongoDB equivalents:</strong><br>
+    Database → Database &nbsp;|&nbsp; Table → <strong>Collection</strong> &nbsp;|&nbsp; Row → <strong>Document</strong> &nbsp;|&nbsp; Column → <strong>Field</strong>
+  </div>
+
+  <h3>Collections & Documents</h3>
+  <p><strong>Hierarchy:</strong> Database → Collection → Document</p>
+  <ul>
+    <li><strong>Database:</strong> A container holding multiple collections. e.g., <code>schoolDB</code>, <code>ecommerceDB</code>.</li>
+    <li><strong>Collection:</strong> A group of related documents, like a table in SQL. e.g., <code>students</code>, <code>products</code>.</li>
+    <li><strong>Document:</strong> A single record stored as a JSON object with key-value pairs. Each document automatically gets a unique <code>_id</code> field.</li>
+  </ul>
+
+<pre><span class="cmt">// A MongoDB document example</span>
+{
+  _id: ObjectId(<span class="str">"507f1f77bcf86cd799439011"</span>),  <span class="cmt">// auto-generated unique ID</span>
+  name: <span class="str">"Ali Khan"</span>,
+  age: <span class="num">20</span>,
+  skills: [<span class="str">"JavaScript"</span>, <span class="str">"Python"</span>],      <span class="cmt">// arrays are supported!</span>
+  address: {                              <span class="cmt">// nested objects (embedded documents)</span>
+    city: <span class="str">"Karachi"</span>,
+    province: <span class="str">"Sindh"</span>
+  }
+}</pre>
+
+  <h3>CRUD Operations</h3>
+
+  <h4>Create (Insert)</h4>
+<pre><span class="cmt">// Insert one document</span>
+db.students.insertOne({ name: <span class="str">"Fahad"</span>, age: <span class="num">20</span>, grade: <span class="str">"A"</span> });
+
+<span class="cmt">// Insert multiple documents at once</span>
+db.students.insertMany([
+  { name: <span class="str">"Sara"</span>, age: <span class="num">22</span>, grade: <span class="str">"B"</span> },
+  { name: <span class="str">"Ahmed"</span>, age: <span class="num">21</span>, grade: <span class="str">"A"</span> }
+]);</pre>
+
+  <h4>Read (Query / Find)</h4>
+<pre><span class="cmt">// Get ALL documents in collection</span>
+db.students.find();
+
+<span class="cmt">// Find with filter (specific document)</span>
+db.students.find({ name: <span class="str">"Ali"</span> });
+
+<span class="cmt">// Find with condition operators</span>
+db.students.find({ age: { $gt: <span class="num">20</span> } });    <span class="cmt">// age greater than 20</span>
+db.students.find({ age: { $lt: <span class="num">22</span> } });    <span class="cmt">// age less than 22</span>
+db.students.find({ age: { $gte: <span class="num">20</span> } });   <span class="cmt">// age >= 20</span>
+db.students.find({ grade: { $eq: <span class="str">"A"</span> } }); <span class="cmt">// grade equals "A"</span>
+
+<span class="cmt">// Find one document only</span>
+db.students.findOne({ name: <span class="str">"Ali"</span> });
+
+<span class="cmt">// Projection: choose which fields to show (1=show, 0=hide)</span>
+db.students.find({}, { name: <span class="num">1</span>, grade: <span class="num">1</span>, _id: <span class="num">0</span> });</pre>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>$gt</td><td>Greater than</td><td><code>{age: {$gt: 18}}</code></td></tr>
+      <tr><td>$lt</td><td>Less than</td><td><code>{age: {$lt: 30}}</code></td></tr>
+      <tr><td>$gte</td><td>Greater than or equal</td><td><code>{age: {$gte: 18}}</code></td></tr>
+      <tr><td>$lte</td><td>Less than or equal</td><td><code>{age: {$lte: 30}}</code></td></tr>
+      <tr><td>$eq</td><td>Equal to</td><td><code>{grade: {$eq: "A"}}</code></td></tr>
+      <tr><td>$ne</td><td>Not equal</td><td><code>{status: {$ne: "inactive"}}</code></td></tr>
+      <tr><td>$in</td><td>Value in array</td><td><code>{grade: {$in: ["A","B"]}}</code></td></tr>
+    </table>
+  </div>
+
+  <h4>Update</h4>
+<pre><span class="cmt">// Update ONE document — $set changes/adds specific fields</span>
+db.students.updateOne(
+  { name: <span class="str">"Ali"</span> },              <span class="cmt">// filter</span>
+  { $set: { age: <span class="num">25</span> } }         <span class="cmt">// update operation</span>
+);
+
+<span class="cmt">// Update MANY documents</span>
+db.students.updateMany(
+  { grade: <span class="str">"C"</span> },               <span class="cmt">// all students with grade C</span>
+  { $set: { status: <span class="str">"warning"</span> } }
+);
+
+<span class="cmt">// $inc — increment a value</span>
+db.students.updateOne({ name: <span class="str">"Ali"</span> }, { $inc: { age: <span class="num">1</span> } }); <span class="cmt">// age + 1</span>
+
+<span class="cmt">// $unset — remove a field</span>
+db.students.updateOne({ name: <span class="str">"Ali"</span> }, { $unset: { grade: <span class="str">""</span> } });</pre>
+
+  <h4>Delete</h4>
+<pre><span class="cmt">// Delete ONE document</span>
+db.students.deleteOne({ name: <span class="str">"Ali"</span> });
+
+<span class="cmt">// Delete MANY documents matching condition</span>
+db.students.deleteMany({ age: { $lt: <span class="num">18</span> } }); <span class="cmt">// remove all under 18</span>
+
+<span class="cmt">// Delete ALL documents in collection</span>
+db.students.deleteMany({});</pre>
+
+  <h3>MongoDB with Node.js</h3>
+<pre><span class="kw">const</span> { MongoClient } = require(<span class="str">'mongodb'</span>);
+
+<span class="kw">async function</span> <span class="fn">main</span>() {
+  <span class="kw">const</span> client = <span class="kw">new</span> MongoClient(<span class="str">'mongodb://localhost:27017'</span>);
+  <span class="kw">await</span> client.connect();
+
+  <span class="kw">const</span> db = client.db(<span class="str">'schoolDB'</span>);
+  <span class="kw">const</span> students = db.collection(<span class="str">'students'</span>);
+
+  <span class="cmt">// Insert</span>
+  <span class="kw">await</span> students.insertOne({ name: <span class="str">'Ali'</span>, age: <span class="num">20</span> });
+
+  <span class="cmt">// Query</span>
+  <span class="kw">const</span> allStudents = <span class="kw">await</span> students.find().toArray();
+  console.log(allStudents);
+
+  <span class="kw">await</span> client.close();
+}
+
+main().catch(console.error);</pre>
+</section>
+
+<hr class="divider">
+
+<!-- ===== SECTION 6: FORM HANDLING ===== -->
+<section class="section" id="forms">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Form <span>Handling</span></h2>
+  </div>
+
+  <h3>HTML Forms</h3>
+  <p>HTML forms are used to <strong>collect user input</strong> and send it to a server. Key form attributes:</p>
+  <ul>
+    <li><strong>action:</strong> The URL where form data is sent.</li>
+    <li><strong>method:</strong> How data is sent — <code>GET</code> or <code>POST</code>.</li>
+    <li><strong>enctype:</strong> How data is encoded — important for file uploads.</li>
+  </ul>
+
+<pre>&lt;form action=<span class="str">"/register"</span> method=<span class="str">"POST"</span>&gt;
+  &lt;label&gt;Name:&lt;/label&gt;
+  &lt;input type=<span class="str">"text"</span> name=<span class="str">"name"</span> required /&gt;
+
+  &lt;label&gt;Email:&lt;/label&gt;
+  &lt;input type=<span class="str">"email"</span> name=<span class="str">"email"</span> required /&gt;
+
+  &lt;label&gt;Password:&lt;/label&gt;
+  &lt;input type=<span class="str">"password"</span> name=<span class="str">"password"</span> /&gt;
+
+  &lt;button type=<span class="str">"submit"</span>&gt;Register&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+  <h3>GET vs POST</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Feature</th><th>GET</th><th>POST</th></tr>
+      <tr><td>Data location</td><td>In the URL: <code>?name=Ali&age=20</code></td><td>In the request body (hidden)</td></tr>
+      <tr><td>Security</td><td>Less secure (visible in URL)</td><td>More secure</td></tr>
+      <tr><td>Data limit</td><td>Limited (~2000 chars)</td><td>No practical limit</td></tr>
+      <tr><td>Use case</td><td>Search, filters, navigation</td><td>Login, registration, file upload</td></tr>
+      <tr><td>Bookmark-able?</td><td>Yes</td><td>No</td></tr>
+    </table>
+  </div>
+
+  <h3>Handling Forms in Express</h3>
+<pre><span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app = express();
+
+<span class="cmt">// Middleware to parse URL-encoded form data</span>
+app.use(express.urlencoded({ extended: <span class="kw">true</span> }));
+app.use(express.json()); <span class="cmt">// also handle JSON if needed</span>
+
+<span class="cmt">// Show the form</span>
+app.get(<span class="str">'/register'</span>, (req, res) => {
+  res.render(<span class="str">'register'</span>);
+});
+
+<span class="cmt">// Handle form submission</span>
+app.post(<span class="str">'/register'</span>, (req, res) => {
+  <span class="kw">const</span> { name, email, password } = req.body; <span class="cmt">// access form fields</span>
+  console.log(name, email);
+  res.send(<span class="str">`Welcome, ${name}! Registered with ${email}`</span>);
+});</pre>
+
+  <h3>File Uploads (Multer)</h3>
+  <p>For file uploads, the form must use <code>enctype="multipart/form-data"</code> and you need the <strong>Multer</strong> middleware to handle the file on the server.</p>
+
+<pre>npm install multer</pre>
+
+<pre><span class="kw">const</span> multer = require(<span class="str">'multer'</span>);
+
+<span class="cmt">// Configure storage</span>
+<span class="kw">const</span> storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(<span class="kw">null</span>, <span class="str">'uploads/'</span>), <span class="cmt">// save folder</span>
+  filename: (req, file, cb) => cb(<span class="kw">null</span>, Date.now() + <span class="str">'-'</span> + file.originalname)
+});
+
+<span class="kw">const</span> upload = multer({ storage });
+
+<span class="cmt">// Route: upload a single file (field name is 'photo')</span>
+app.post(<span class="str">'/upload'</span>, upload.single(<span class="str">'photo'</span>), (req, res) => {
+  console.log(req.file);  <span class="cmt">// file info: name, size, mimetype, path</span>
+  res.send(<span class="str">'File uploaded successfully!'</span>);
+});
+
+<span class="cmt">// Upload multiple files</span>
+app.post(<span class="str">'/upload-many'</span>, upload.array(<span class="str">'photos'</span>, <span class="num">5</span>), (req, res) => {
+  console.log(req.files); <span class="cmt">// array of files</span>
+  res.send(<span class="str">'Files uploaded!'</span>);
+});</pre>
+
+<pre><span class="cmt">&lt;!-- HTML form for file upload --&gt;</span>
+&lt;form action=<span class="str">"/upload"</span> method=<span class="str">"POST"</span> enctype=<span class="str">"multipart/form-data"</span>&gt;
+  &lt;input type=<span class="str">"file"</span> name=<span class="str">"photo"</span> /&gt;
+  &lt;button&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+  <div class="callout warn">
+    <strong>Important:</strong> Without <code>enctype="multipart/form-data"</code>, file data will NOT be sent correctly. Regular forms use <code>application/x-www-form-urlencoded</code> by default, which cannot handle binary files.
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== SECTION 7: REST APIs & SECURITY ===== -->
+<section class="section" id="rest">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">REST APIs <span>& Security</span></h2>
+  </div>
+
+  <h3>What is a REST API?</h3>
+  <p>REST stands for <strong>Representational State Transfer</strong>. A REST API is a way for software systems to communicate with each other over the internet using standard HTTP methods. It defines a set of rules for how clients (browsers, mobile apps) can request data from a server.</p>
+
+  <p><strong>REST Principles (6 constraints):</strong></p>
+  <ul>
+    <li><strong>Client-Server:</strong> Client and server are separate — client handles UI, server handles data.</li>
+    <li><strong>Stateless:</strong> Each request is independent — the server doesn't remember previous requests. All needed information must be in the request itself.</li>
+    <li><strong>Uniform Interface:</strong> Uses standard HTTP methods (GET, POST, PUT, DELETE). Resources are identified by URLs.</li>
+    <li><strong>Cacheable:</strong> Responses can be cached to improve performance.</li>
+    <li><strong>Layered System:</strong> Client doesn't know if it's talking directly to the server or through intermediaries (proxies, load balancers).</li>
+    <li><strong>Code on Demand (optional):</strong> Server can send executable code to the client.</li>
+  </ul>
+
+  <h3>REST API Design — HTTP Methods & Resources</h3>
+<pre><span class="cmt">// RESTful API for a "students" resource</span>
+
+GET    /students          → Get ALL students
+GET    /students/:id      → Get ONE student by ID
+POST   /students          → CREATE a new student
+PUT    /students/:id      → UPDATE a student (replace entire record)
+PATCH  /students/:id      → UPDATE a student (partial update)
+DELETE /students/:id      → DELETE a student</pre>
+
+  <h3>HTTP Status Codes</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Code</th><th>Meaning</th><th>When to use</th></tr>
+      <tr><td>200 OK</td><td>Success</td><td>GET, PUT, PATCH, DELETE successful</td></tr>
+      <tr><td>201 Created</td><td>Resource created</td><td>POST successful</td></tr>
+      <tr><td>400 Bad Request</td><td>Invalid input</td><td>Missing required fields</td></tr>
+      <tr><td>401 Unauthorized</td><td>Not authenticated</td><td>No/invalid token</td></tr>
+      <tr><td>403 Forbidden</td><td>Authenticated but no permission</td><td>Accessing admin route</td></tr>
+      <tr><td>404 Not Found</td><td>Resource doesn't exist</td><td>Wrong ID or URL</td></tr>
+      <tr><td>500 Internal Server Error</td><td>Server crashed</td><td>Unhandled exception</td></tr>
+    </table>
+  </div>
+
+  <h3>JSON (JavaScript Object Notation)</h3>
+  <p>JSON is the standard data format for REST APIs. It is <strong>lightweight, human-readable, and language-independent</strong>.</p>
+<pre><span class="cmt">// JSON Rules:</span>
+<span class="cmt">// - Keys MUST be in double quotes</span>
+<span class="cmt">// - Values can be: string, number, boolean, array, object, null</span>
+
+{
+  <span class="str">"name"</span>: <span class="str">"Ali Khan"</span>,
+  <span class="str">"age"</span>: <span class="num">21</span>,
+  <span class="str">"isEnrolled"</span>: <span class="kw">true</span>,
+  <span class="str">"courses"</span>: [<span class="str">"Math"</span>, <span class="str">"CS"</span>],
+  <span class="str">"address"</span>: { <span class="str">"city"</span>: <span class="str">"Karachi"</span> },
+  <span class="str">"phone"</span>: <span class="kw">null</span>
+}
+
+<span class="cmt">// In JavaScript:</span>
+<span class="kw">const</span> jsonString = JSON.stringify(obj);   <span class="cmt">// object → JSON string</span>
+<span class="kw">const</span> obj = JSON.parse(jsonString);       <span class="cmt">// JSON string → object</span></pre>
+
+  <h3>Authentication vs Authorization</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Concept</th><th>Authentication</th><th>Authorization</th></tr>
+      <tr><td>Question</td><td>"Who are you?"</td><td>"What can you do?"</td></tr>
+      <tr><td>Process</td><td>Verify identity (login)</td><td>Check permissions (access control)</td></tr>
+      <tr><td>Example</td><td>Username + password correct?</td><td>Can this user delete records?</td></tr>
+      <tr><td>Comes first?</td><td>Yes — always first</td><td>After authentication</td></tr>
+      <tr><td>Failure response</td><td>401 Unauthorized</td><td>403 Forbidden</td></tr>
+    </table>
+  </div>
+
+  <div class="callout example">
+    <strong>Real-world analogy:</strong> At an office building — <em>Authentication</em> is showing your ID card at the gate (proving who you are). <em>Authorization</em> is your access level once inside — the cleaner can access all rooms, but only the manager can enter the server room.
+  </div>
+
+  <h4>Common Authentication Methods</h4>
+  <ul>
+    <li><strong>Session-based:</strong> Server creates a session after login and sends a session ID in a cookie. Server stores session data. Traditional approach.</li>
+    <li><strong>JWT (JSON Web Token):</strong> Server sends a signed token after login. Client stores it (localStorage or cookie) and sends it with every request. Server verifies the token — <em>stateless</em>.</li>
+    <li><strong>OAuth / Third-party Auth:</strong> "Login with Google / Facebook". The external provider handles authentication; your app receives a token.</li>
+  </ul>
+
+  <h3>HTTPS Basics</h3>
+  <p>HTTP sends data in <strong>plain text</strong> — anyone intercepting the network can read it (passwords, credit card numbers). <strong>HTTPS</strong> (HTTP Secure) uses <strong>TLS/SSL encryption</strong> to encrypt data so it is unreadable to anyone intercepting it.</p>
+
+  <ul>
+    <li>HTTPS uses <strong>port 443</strong> by default.</li>
+    <li>Requires an <strong>SSL/TLS certificate</strong> from a Certificate Authority (CA). Free certs available from Let's Encrypt.</li>
+    <li>Browsers show a 🔒 padlock icon for HTTPS sites.</li>
+    <li>Required for any site handling passwords, payments, or personal data.</li>
+  </ul>
+
+  <div class="callout tip">
+    <strong>How HTTPS works (simplified):</strong> When your browser connects to a server, they do a "handshake" — exchanging keys and agreeing on an encryption method. After that, all data is encrypted. Only the browser and server can decrypt it, not anyone in between.
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== SECTION 8: MODULES & EXTRAS ===== -->
+<section class="section" id="modules">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Node Modules <span>& Extras</span></h2>
+  </div>
+
+  <h3>What is a Module?</h3>
+  <p>A module is a <strong>separate file or collection of code</strong> that performs a specific task and can be reused across your application. Instead of writing all code in one giant file, modules help you break it into small, manageable, reusable pieces.</p>
+
+  <p><strong>Why use modules?</strong> Code organization, reusability, easier maintenance, teamwork, and avoiding naming conflicts.</p>
+
+  <h3>Types of Modules in Node.js</h3>
+
+  <h4>1. Core (Built-in) Modules</h4>
+  <p>These come with Node.js and do not need to be installed.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Module</th><th>Purpose</th><th>Usage</th></tr>
+      <tr><td>fs</td><td>File system operations</td><td><code>require('fs')</code></td></tr>
+      <tr><td>http</td><td>Create HTTP server</td><td><code>require('http')</code></td></tr>
+      <tr><td>path</td><td>File & directory paths</td><td><code>require('path')</code></td></tr>
+      <tr><td>os</td><td>Operating system info</td><td><code>require('os')</code></td></tr>
+      <tr><td>events</td><td>Event emitter</td><td><code>require('events')</code></td></tr>
+      <tr><td>crypto</td><td>Cryptography functions</td><td><code>require('crypto')</code></td></tr>
+    </table>
+  </div>
+
+<pre><span class="kw">const</span> path = require(<span class="str">'path'</span>);
+console.log(path.join(__dirname, <span class="str">'views'</span>, <span class="str">'index.ejs'</span>));
+<span class="cmt">// Output: /home/user/myapp/views/index.ejs</span>
+
+<span class="kw">const</span> os = require(<span class="str">'os'</span>);
+console.log(os.platform());   <span class="cmt">// 'linux', 'win32', 'darwin'</span>
+console.log(os.freemem());    <span class="cmt">// free memory in bytes</span></pre>
+
+  <h4>2. Local Modules</h4>
+  <p>Modules you create yourself. You use <code>module.exports</code> to share code and <code>require('./filename')</code> to import it.</p>
+
+<pre><span class="cmt">// math.js — a local module</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b; }
+<span class="kw">function</span> <span class="fn">subtract</span>(a, b) { <span class="kw">return</span> a - b; }
+<span class="kw">function</span> <span class="fn">multiply</span>(a, b) { <span class="kw">return</span> a * b; }
+
+<span class="cmt">// Export — make functions available to other files</span>
+module.exports = { add, subtract, multiply };
+
+<span class="cmt">// Or export separately:</span>
+module.exports.add = add;
+module.exports.subtract = subtract;</pre>
+
+<pre><span class="cmt">// app.js — using the local module</span>
+<span class="kw">const</span> math = require(<span class="str">'./math'</span>);  <span class="cmt">// ./ means "same folder"</span>
+
+console.log(math.add(<span class="num">5</span>, <span class="num">3</span>));      <span class="cmt">// 8</span>
+console.log(math.subtract(<span class="num">10</span>, <span class="num">4</span>)); <span class="cmt">// 6</span></pre>
+
+  <h4>3. Third-Party Modules</h4>
+  <p>Installed via NPM. Examples: express, mongoose, multer, cors, jwt, bcrypt.</p>
+<pre>npm install express mongoose bcrypt  <span class="cmt"># install</span>
+<span class="kw">const</span> express = require(<span class="str">'express'</span>);  <span class="cmt"># use</span></pre>
+
+  <h3>Buffer</h3>
+  <p>A <strong>Buffer</strong> is a temporary storage area in memory for <strong>binary data</strong> (raw bytes). Useful when working with files, images, video streams, or network data — before it is fully processed.</p>
+
+<pre><span class="kw">const</span> buf = Buffer.from(<span class="str">'Hello, World!'</span>);
+console.log(buf);              <span class="cmt">// &lt;Buffer 48 65 6c 6c 6f ...&gt; (hex bytes)</span>
+console.log(buf.toString());   <span class="cmt">// Hello, World!</span>
+console.log(buf.length);       <span class="cmt">// 13</span>
+
+<span class="kw">const</span> buf2 = Buffer.alloc(<span class="num">10</span>); <span class="cmt">// create empty buffer of 10 bytes</span></pre>
+
+  <h3>Cookies & Sessions</h3>
+
+  <h4>Cookies</h4>
+  <p>Cookies are <strong>small pieces of data stored in the browser</strong>. The server sends a cookie, and the browser stores it and sends it back with every future request to that server. Cookies are used for remembering user preferences, keeping users logged in, tracking, etc.</p>
+
+<pre>npm install cookie-parser</pre>
+
+<pre><span class="kw">const</span> cookieParser = require(<span class="str">'cookie-parser'</span>);
+app.use(cookieParser());
+
+<span class="cmt">// Set a cookie</span>
+app.get(<span class="str">'/setcookie'</span>, (req, res) => {
+  res.cookie(<span class="str">'username'</span>, <span class="str">'Ali'</span>, {
+    maxAge: <span class="num">24</span> * <span class="num">60</span> * <span class="num">60</span> * <span class="num">1000</span>,  <span class="cmt">// 24 hours in ms</span>
+    httpOnly: <span class="kw">true</span>,               <span class="cmt">// cannot be accessed by JS (more secure)</span>
+    secure: <span class="kw">true</span>                  <span class="cmt">// only sent over HTTPS</span>
+  });
+  res.send(<span class="str">'Cookie set!'</span>);
+});
+
+<span class="cmt">// Read a cookie</span>
+app.get(<span class="str">'/getcookie'</span>, (req, res) => {
+  <span class="kw">const</span> username = req.cookies.username;
+  res.send(`Welcome back, ${username}`);
+});
+
+<span class="cmt">// Delete a cookie</span>
+app.get(<span class="str">'/logout'</span>, (req, res) => {
+  res.clearCookie(<span class="str">'username'</span>);
+  res.send(<span class="str">'Cookie deleted'</span>);
+});</pre>
+
+  <h4>Sessions</h4>
+  <p>Sessions store data <strong>on the server</strong>. The user gets a unique session ID (stored as a cookie in their browser). When they make a request, the session ID is sent, and the server looks up their session data. Sessions are more secure than cookies because the actual data is server-side.</p>
+
+<pre>npm install express-session</pre>
+
+<pre><span class="kw">const</span> session = require(<span class="str">'express-session'</span>);
+
+app.use(session({
+  secret: <span class="str">'mySecretKey123'</span>,     <span class="cmt">// used to sign the session ID</span>
+  resave: <span class="kw">false</span>,
+  saveUninitialized: <span class="kw">false</span>,
+  cookie: { maxAge: <span class="num">60000</span> }     <span class="cmt">// 1 minute</span>
+}));
+
+<span class="cmt">// Store session data (e.g., after login)</span>
+app.post(<span class="str">'/login'</span>, (req, res) => {
+  req.session.user = { id: <span class="num">1</span>, name: <span class="str">'Ali'</span>, role: <span class="str">'admin'</span> };
+  res.send(<span class="str">'Logged in!'</span>);
+});
+
+<span class="cmt">// Read session data</span>
+app.get(<span class="str">'/dashboard'</span>, (req, res) => {
+  <span class="kw">if</span> (!req.session.user) <span class="kw">return</span> res.status(<span class="num">401</span>).send(<span class="str">'Please login'</span>);
+  res.send(`Hello, ${req.session.user.name}`);
+});
+
+<span class="cmt">// Destroy session (logout)</span>
+app.get(<span class="str">'/logout'</span>, (req, res) => {
+  req.session.destroy();
+  res.send(<span class="str">'Logged out!'</span>);
+});</pre>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Feature</th><th>Cookies</th><th>Sessions</th></tr>
+      <tr><td>Storage location</td><td>Browser (client)</td><td>Server</td></tr>
+      <tr><td>Security</td><td>Less secure (visible to user)</td><td>More secure (data on server)</td></tr>
+      <tr><td>Data size limit</td><td>~4KB per cookie</td><td>No practical limit</td></tr>
+      <tr><td>Expiry</td><td>Set by server, user can delete</td><td>Set by server, destroyed on logout</td></tr>
+      <tr><td>Use case</td><td>Preferences, remember me</td><td>Login state, shopping cart</td></tr>
+    </table>
+  </div>
+
+  <h3>Socket.io — Real-time Communication</h3>
+  <p>HTTP is a <strong>request-response</strong> protocol — the client always initiates. <strong>Socket.io</strong> enables <strong>bi-directional, real-time communication</strong>. The connection stays open (WebSocket protocol), and either side can send messages at any time. Used for: live chat, notifications, real-time dashboards, multiplayer games.</p>
+
+<pre>npm install socket.io</pre>
+
+<pre><span class="cmt">// Server side</span>
+<span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> http = require(<span class="str">'http'</span>);
+<span class="kw">const</span> { Server } = require(<span class="str">'socket.io'</span>);
+
+<span class="kw">const</span> app = express();
+<span class="kw">const</span> server = http.createServer(app);
+<span class="kw">const</span> io = <span class="kw">new</span> Server(server);
+
+io.on(<span class="str">'connection'</span>, (socket) => {
+  console.log(<span class="str">'A user connected'</span>);
+
+  socket.on(<span class="str">'chat message'</span>, (msg) => {
+    io.emit(<span class="str">'chat message'</span>, msg); <span class="cmt">// broadcast to ALL connected users</span>
+  });
+
+  socket.on(<span class="str">'disconnect'</span>, () => {
+    console.log(<span class="str">'User disconnected'</span>);
+  });
+});
+
+server.listen(<span class="num">3000</span>);</pre>
+
+  <h3>Testing — JEST & Enzyme</h3>
+
+  <h4>JEST</h4>
+  <p>Jest is a popular <strong>JavaScript testing framework</strong> developed by Facebook. It's used to write and run automated tests for Node.js and React applications. Automated tests catch bugs early and ensure code works as expected.</p>
+
+<pre>npm install --save-dev jest</pre>
+
+<pre><span class="cmt">// math.js</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b; }
+<span class="kw">function</span> <span class="fn">subtract</span>(a, b) { <span class="kw">return</span> a - b; }
+module.exports = { add, subtract };
+
+<span class="cmt">// math.test.js</span>
+<span class="kw">const</span> { add, subtract } = require(<span class="str">'./math'</span>);
+
+test(<span class="str">'adds two numbers correctly'</span>, () => {
+  expect(add(<span class="num">2</span>, <span class="num">3</span>)).toBe(<span class="num">5</span>);        <span class="cmt">// passes</span>
+  expect(add(<span class="num">-1</span>, <span class="num">1</span>)).toBe(<span class="num">0</span>);       <span class="cmt">// passes</span>
+});
+
+test(<span class="str">'subtracts correctly'</span>, () => {
+  expect(subtract(<span class="num">10</span>, <span class="num">4</span>)).toBe(<span class="num">6</span>);  <span class="cmt">// passes</span>
+});
+
+<span class="cmt">// Run tests</span>
+<span class="cmt">// In package.json: "test": "jest"</span>
+<span class="cmt">// Then: npm test</span></pre>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Jest Matcher</th><th>Purpose</th></tr>
+      <tr><td><code>.toBe(value)</code></td><td>Strict equality (===)</td></tr>
+      <tr><td><code>.toEqual(value)</code></td><td>Deep equality (objects/arrays)</td></tr>
+      <tr><td><code>.toBeTruthy()</code></td><td>Value is truthy</td></tr>
+      <tr><td><code>.toBeNull()</code></td><td>Value is null</td></tr>
+      <tr><td><code>.toContain(item)</code></td><td>Array contains item</td></tr>
+      <tr><td><code>.toThrow()</code></td><td>Function throws an error</td></tr>
+    </table>
+  </div>
+
+  <h4>Enzyme</h4>
+  <p>Enzyme is a testing utility for <strong>React components</strong>. While Jest tests logic/functions, Enzyme lets you test the React UI — rendering components, simulating user interactions (clicks, input), and checking what's displayed.</p>
+<pre><span class="kw">import</span> { shallow } <span class="kw">from</span> <span class="str">'enzyme'</span>;
+
+<span class="kw">const</span> wrapper = shallow(&lt;MyComponent /&gt;);
+expect(wrapper.find(<span class="str">'h1'</span>).text()).toBe(<span class="str">'Hello'</span>);  <span class="cmt">// check text</span>
+wrapper.find(<span class="str">'button'</span>).simulate(<span class="str">'click'</span>);          <span class="cmt">// simulate click</span></pre>
+
+  <h3>Deployment</h3>
+  <p>Deployment is the process of making your application <strong>live on the internet</strong> so real users can access it. Steps: Build the app → Test → Upload to a server → Configure and run.</p>
+  <ul>
+    <li><strong>Cloud platforms:</strong> Render, Railway, Vercel, Netlify (frontend), Heroku, AWS, DigitalOcean.</li>
+    <li><strong>Process managers:</strong> <code>PM2</code> — keeps your Node.js app running in production, auto-restarts on crash.</li>
+    <li><strong>Environment variables:</strong> Never hardcode secrets. Use <code>.env</code> files with the <code>dotenv</code> package.</li>
+  </ul>
+
+<pre>npm install dotenv
+
+<span class="cmt">// .env file</span>
+PORT=3000
+MONGODB_URI=mongodb://localhost:27017/mydb
+JWT_SECRET=mysecretkey
+
+<span class="cmt">// app.js</span>
+require(<span class="str">'dotenv'</span>).config();
+<span class="kw">const</span> port = process.env.PORT;</pre>
+
+  <h3>Debugging</h3>
+  <p>Debugging is finding and fixing errors in your code. Common approaches:</p>
+  <ul>
+    <li><strong>console.log():</strong> Print values to check what's happening — simplest approach.</li>
+    <li><strong>Node.js built-in debugger:</strong> <code>node --inspect app.js</code> — allows Chrome DevTools debugging.</li>
+    <li><strong>VS Code debugger:</strong> Set breakpoints visually, step through code, inspect variables.</li>
+    <li><strong>Error handling:</strong> Use try-catch blocks and proper error middleware in Express.</li>
+  </ul>
+
+<pre><span class="cmt">// Express error-handling middleware — always 4 parameters</span>
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(<span class="num">500</span>).json({ error: <span class="str">'Something went wrong!'</span> });
+});</pre>
+
+  <h3>Single Page Applications (SPA)</h3>
+  <p>A SPA loads a <strong>single HTML page</strong> and dynamically updates content without full page reloads. This gives a fast, app-like feel. Examples: Gmail, Facebook, Instagram, React apps.</p>
+  <ul>
+    <li><strong>Traditional:</strong> Each link click loads a whole new HTML page from the server.</li>
+    <li><strong>SPA:</strong> JavaScript fetches only the data needed (via API), updates the DOM — no full reload.</li>
+  </ul>
+</section>
+
+<hr class="divider">
+
+<!-- QUICK REVISION -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">✓</span>
+    <h2 class="section-title">Quick Revision <span>Cheat-sheet</span></h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Topic</th><th>Key Points to Remember</th></tr>
+      <tr><td>Redux</td><td>Store = single source of truth. Action = what happened. Reducer = pure function returning new state. State is immutable — always return new copies.</td></tr>
+      <tr><td>Node.js</td><td>JS runtime on server. Non-blocking event loop. Built-in modules: fs, http, path. npm for packages. Nodemon for auto-restart.</td></tr>
+      <tr><td>Express.js</td><td>Web framework on top of Node. HTTP methods: GET, POST, PUT, DELETE. Middleware runs between req and res. req.body, req.params, req.query.</td></tr>
+      <tr><td>EJS</td><td>Template engine for dynamic HTML. <code>&lt;%= %&gt;</code> outputs value. <code>&lt;% %&gt;</code> runs code. <code>res.render()</code> to render a view.</td></tr>
+      <tr><td>MongoDB</td><td>NoSQL, JSON-like documents. DB → Collection → Document. CRUD: insertOne/Many, find, updateOne/Many, deleteOne/Many. $set, $gt, $lt operators.</td></tr>
+      <tr><td>Forms</td><td>GET puts data in URL, POST hides it in body. Use express.urlencoded() to parse. Multer for file uploads (multipart/form-data).</td></tr>
+      <tr><td>REST API</td><td>Stateless, uniform interface. JSON data format. HTTP status codes: 200, 201, 400, 401, 403, 404, 500.</td></tr>
+      <tr><td>Auth</td><td>Authentication = who are you (login). Authorization = what can you do (permissions). HTTPS encrypts all traffic using TLS/SSL.</td></tr>
+      <tr><td>Modules</td><td>Core (built-in), Local (your files), Third-party (npm). module.exports to share, require() to import.</td></tr>
+      <tr><td>Cookies vs Sessions</td><td>Cookies: browser-stored, small, less secure. Sessions: server-stored, more secure, expire on logout.</td></tr>
+      <tr><td>Socket.io</td><td>Real-time, bi-directional. Event-based: io.on(), socket.emit(), io.emit(). Used for live chat, notifications.</td></tr>
+      <tr><td>Jest</td><td>test(), expect(), toBe(). Run with npm test. Unit testing functions and logic.</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Prepared for Final Exam · Enterprise Application Development · BBSIMS, Sukkur IBA University, Dadu Campus · Batch 2023
+</footer>
+
+</body>
+</html>
